@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulseAI - Health Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<nav>
+    <div class="logo">
+        <img src="images/logo.jpeg" alt="">
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="get-started.html">Get Started</a></li>
+    </ul>
+
+    <button class="btn-login">
+        <a href="get-started.html">Get Started</a>
+    </button>
+
+    <!-- Hamburger -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+
+
+    <header class="hero">
+        <div class="hero-text">
+            <h1>Your Health, <br><span>Decoded by AI.</span></h1>
+            <p>Connect your devices and get personalized wellness insights in seconds.</p>
+            <div class="hero-btns">
+                <button class="btn-primary">Connect Device</button>
+                <button class="btn-secondary">View Sample Report</button>
+            </div>
+        </div>
+        
+<div class="hero-card">
+    <div class="card-header">
+        <span class="card-tag">Real-time Vitals</span>
+        <img src="https://cdn-icons-png.flaticon.com/512/520/520464.png" width="20" alt="heart">
+    </div>
+    <div class="card-value">72 BPM</div>
+    <div class="card-subtext">↑ 4% from yesterday</div>
+<div class="chart-box">
+    <canvas id="myChart"></canvas>
+</div>
+</div>
+   </header> 
+   
+   <section class="stats">
+        <div class="stat-item">
+            <h2>10M+</h2>
+            <p>Health Data Points Analyzed</p>
+        </div>
+        <div class="stat-item">
+            <h2>500k+</h2>
+            <p>Active Users Globally</p>
+        </div>
+        <div class="stat-item">
+            <h2>99.9%</h2>
+            <p>AI Prediction Accuracy</p>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+    <div class="section-header">
+        <h2>Experience wellness that <br> grows with you.</h2>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="icon"><img src="images/privacy.jpeg" alt=""></div>
+            <h3>Real-time Tracking</h3>
+            <p>Monitor your vitals with medical-grade precision using our AI sensors.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon"><img src="images/tracking.jpeg" alt=""></div>
+            <h3>Privacy First</h3>
+            <p>Your health data is encrypted and stored locally. Only you have the key.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon"><img src="images/reports.jpeg" alt=""></div>
+            <h3>Smart Reports</h3>
+            <p>Get automated weekly insights and tips to improve your sleep and energy.</p>
+        </div>
+    </div>
+</section>
+
+<section id="how-it-works" class="how-it-works">
+    <h2 class="section-title">Maximize your potential with 3 easy steps.</h2>
+
+    <div class="steps-box">
+        <div class="step-card">
+            <div class="step-num">1</div>
+            <h4>Connect Your Device</h4>
+            <p>Sync PulseAI with your smartwatch or wearable in one tap.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-num">2</div>
+            <h4>Let AI Analyze</h4>
+            <p>Our neural network learns your body patterns over 24 hours.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-num">3</div>
+            <h4>Get Better Every Day</h4>
+            <p>Receive personalized coaching to reach your peak performance.</p>
+        </div>
+    </div>
+</section>
+
+<section id="pricing" class="pricing">
+    <div class="section-header">
+        <h2>Ready to level up your health?</h2>
+    </div>
+
+    <div class="pricing-grid">
+        <div class="price-card">
+            <h3>Plus</h3>
+            <div class="amount">Free <span>/month</span></div>
+            <p>Perfect for beginners tracking basic vitals.</p>
+            <ul>
+                <li>✓ 24/7 Heart Rate Tracking</li>
+                <li>✓ Daily Sleep Score</li>
+                <li>✓ Community Access</li>
+            </ul>
+            <button class="btn-secondary">Start Free</button>
+        </div>
+
+        <div class="price-card premium">
+            <span class="popular">Most Popular</span>
+            <h3>Premium</h3>
+            <div class="amount">$9.99 <span>/month</span></div>
+            <p>Advanced AI insights for pro athletes.</p>
+            <ul>
+                <li>✓ Everything in Plus</li>
+                <li>✓ Deep AI Health Reports</li>
+                <li>✓ Direct Doctor Sync</li>
+            </ul>
+            <button class="btn-primary">Go Premium</button>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-brand">
+            <div class="logo">PulseAI</div>
+            <p>Deciphering human health with AI.</p>
+        </div>
+        <div class="footer-links">
+            <div>
+                <h4>Product</h4>
+                <p>Features</p>
+                <p>Security</p>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <p>About</p>
+                <p>Careers</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 PulseAI. All Rights Reserved.</p>
+    </div>
+</footer>
+ 
+ <script>
+      const ctx = document.getElementById('myChart').getContext('2d');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['1pm', '2pm', '3pm', '4pm', '5pm', '6pm'],
+        datasets: [{
+            label: 'BPM',
+            data: [65, 78, 72, 85, 72, 80],
+            borderColor: '#3b82f6',
+            borderWidth: 3,
+            tension: 0.4, 
+            fill: true,
+            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+            pointRadius: 0
+        }]
+    },
+    options: {
+        plugins: { legend: { display: false } },
+        scales: { 
+            x: { display: false }, 
+            y: { display: false } 
+        }
+    }
+});
+function toggleMenu() {
+    document.querySelector(".nav-links").classList.toggle("active");
+}
+    </script>
+</body>
+</html>
